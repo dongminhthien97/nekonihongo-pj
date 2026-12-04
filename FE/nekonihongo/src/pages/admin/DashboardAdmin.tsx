@@ -10,7 +10,7 @@ interface User {
   username: string;
   fullName?: string;
   email: string;
-  role: "USER" | "ADMIN";
+  role: "USER" | "ADMIN" | "admin"|"user";
   level: number;
   points: number;
   streak?: number;

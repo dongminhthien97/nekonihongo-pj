@@ -149,10 +149,6 @@ export const AuthProvider = ({
 
       toast.success("Đăng nhập thành công! Chào mừng trở lại 😻");
 
-      // FORCE RELOAD ĐỂ AUTH CONTEXT + INTERCEPTOR LOAD TOKEN MỚI HOÀN TOÀN
-      // FIX BUG REPEATED LOGIN REDIRECT LOGIN
-      window.location.reload();
-
       return true;
     } catch (err: any) {
       if (err.response?.status === 401) {

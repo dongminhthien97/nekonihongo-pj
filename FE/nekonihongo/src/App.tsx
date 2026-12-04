@@ -116,7 +116,7 @@ function AppContent() {
 
   // 2. Chưa đăng nhập → LoginPage
   if (!user) {
-    return <LoginPage />;
+    return <LoginPage onNavigate={handleNavigate} />;
   }
 
   // 3. Đã đăng nhập + chưa thấy splash → hiện SplashScreen

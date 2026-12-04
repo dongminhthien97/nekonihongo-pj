@@ -23,13 +23,11 @@ export async function loginRequest(email: string, password: string) {
       { headers: { "Content-Type": "application/json" } }
     );
 
-    return res.data;
+    // Backend wraps login payload in { success, data, timestamp }.
+    // Keep compatibility with a direct payload if the response shape changes.
+    return res.data?.data ?? res.data;
   } catch (error: any) {
-    throw new Error(
-      error?.response?.data?.message ||
-        error?.response?.data?.error ||
-        "Login failed"
-    );
+    throw error;
   }
 }
 

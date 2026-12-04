@@ -4,7 +4,11 @@ import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { useAuth } from "../context/AuthContext";
 import { Background } from "./Background";
 
-export function LoginPage() {
+interface LoginPageProps {
+  onNavigate?: (page: string) => void;
+}
+
+export function LoginPage({ onNavigate }: LoginPageProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -20,6 +24,8 @@ export function LoginPage() {
       const success = await login(email, password);
       if (!success) {
         setError("Tên đăng nhập hoặc mật khẩu không đúng!");
+      } else {
+        onNavigate?.("mypage");
       }
     } catch (err) {
       setError("Đã có lỗi xảy ra. Vui lòng thử lại!");
